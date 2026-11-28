@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 172" role="img" aria-label="Lee's Green Frog">
+  <circle cx="64" cy="58" r="22" fill="#4E9A3A"/><circle cx="136" cy="58" r="22" fill="#4E9A3A"/>
+  <circle cx="64" cy="56" r="13" fill="#FBF6EA"/><circle cx="136" cy="56" r="13" fill="#FBF6EA"/>
+  <ellipse cx="66" cy="56" rx="7.5" ry="5" fill="#123B2A"/><ellipse cx="138" cy="56" rx="7.5" ry="5" fill="#123B2A"/>
+  <path d="M18 80 H182 C182 128 146 160 100 160 C54 160 18 128 18 80 Z" fill="#4E9A3A"/>
+  <rect x="14" y="74" width="172" height="14" rx="7" fill="#D23A1C"/>
+  <path d="M70 112 Q100 128 130 112" stroke="#123B2A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="74" y="158" width="52" height="10" rx="3" fill="#2F6B2A"/></svg>

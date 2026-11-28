@@ -1,0 +1,15 @@
+/* Loaded only when JavaScript is off: everything shows as a calm, static page. */
+.dock { position: static; }
+.site-header .wrap { grid-template-columns: 1fr auto 1fr; }
+.hero { height: auto; }
+.stage { position: relative; height: auto; overflow: visible; padding: 0 0 48px; }
+.hero-copy { position: relative; left: auto; top: auto; max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter) 32px; }
+.pad, .ring, .label { display: none; }
+.parade { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 var(--gutter); }
+.bowl { position: static; width: min(42vw, 240px); }
+.slurp { height: auto; }
+.slurp-stage { position: relative; height: 80vh; }
+.slurp-frame { --g: 1; }
+.slurp-copy { opacity: 1; }
+.media-btn { display: none; }
+.cat-nav { position: static; transform: none; margin: 0 auto; width: fit-content; }

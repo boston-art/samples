@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176" role="img" aria-label="Lee's Green Frog">
+  <path d="M84 34 c-8 -10 8 -16 0 -26 M100 30 c-8 -10 8 -16 0 -26 M116 34 c-8 -10 8 -16 0 -26" stroke="#4E9A3A" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M50 104 C50 76 70 60 100 60 C130 60 150 76 150 104 Z" fill="#4E9A3A"/>
+  <circle cx="73" cy="62" r="19" fill="#4E9A3A"/><circle cx="127" cy="62" r="19" fill="#4E9A3A"/>
+  <circle cx="73" cy="60" r="12" fill="#FBF6EA"/><circle cx="127" cy="60" r="12" fill="#FBF6EA"/>
+  <ellipse cx="75" cy="60" rx="7" ry="4.6" fill="#123B2A"/><ellipse cx="129" cy="60" rx="7" ry="4.6" fill="#123B2A"/>
+  <path d="M82 88 Q100 98 118 88" stroke="#123B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M26 100 H174 C174 140 144 164 100 164 C56 164 26 140 26 100 Z" fill="#D23A1C"/>
+  <rect x="22" y="96" width="156" height="10" rx="5" fill="#D23A1C"/>
+  <path d="M40 118 H160" stroke="#FBF6EA" stroke-width="3" stroke-dasharray="7 5" opacity=".9"/>
+  <rect x="76" y="162" width="48" height="9" rx="3" fill="#D23A1C"/>
+  <g fill="#4E9A3A"><circle cx="58" cy="97" r="6"/><circle cx="68" cy="94" r="6"/><circle cx="78" cy="97" r="6"/>
+  <circle cx="122" cy="97" r="6"/><circle cx="132" cy="94" r="6"/><circle cx="142" cy="97" r="6"/></g></svg>
