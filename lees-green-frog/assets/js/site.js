@@ -116,6 +116,7 @@
 
     var tryPlay = function () {
       if (userPaused || reduce.matches) return;
+      prime(); // load first: calling load() after play() would cancel playback
       var pr = video.play();
       if (pr && pr.catch) pr.catch(function () { setBtn('paused'); });
     };
@@ -138,9 +139,9 @@
     });
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { if (es[0].isIntersecting) prime(); }, { rootMargin: '900px 0px' }).observe(slurp);
+      new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) prime(); }, { rootMargin: '900px 0px' }).observe(slurp);
       new IntersectionObserver(function (es) {
-        var e = es[0];
+        var e = es[es.length - 1]; // newest entry
         if (e.isIntersecting && e.intersectionRatio > 0.3) {
           if (!video.ended) tryPlay();
         } else if (!video.paused) {
