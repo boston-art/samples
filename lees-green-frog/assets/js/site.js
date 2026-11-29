@@ -83,11 +83,10 @@
     reduce.addEventListener && reduce.addEventListener('change', function () { measure(); parade(); });
   }
 
-  /* ---------- Slurp: the video card grows to full screen and plays once ---------- */
-  var slurp = $('.slurp');
-  var grow = null;
-  if (slurp) {
-    var frame = $('.slurp-frame', slurp), video = $('video', slurp), btn = $('.media-btn', slurp);
+  /* ---------- Noodle video: plays once when it's on screen ---------- */
+  var media = $('.finder-media');
+  if (media) {
+    var video = $('video', media), btn = $('.media-btn', media);
     var btnText = btn && $('.vh', btn);
     var userPaused = false, primed = false;
 
@@ -96,14 +95,6 @@
       var label = state === 'paused' ? 'Play video' : 'Pause video';
       btn.setAttribute('aria-label', label);
       if (btnText) btnText.textContent = label;
-    };
-
-    grow = function () {
-      if (reduce.matches) { frame.style.setProperty('--g', 1); return; }
-      var total = slurp.offsetHeight - window.innerHeight;
-      var p = clamp((-slurp.getBoundingClientRect().top + window.innerHeight * 0.35) / (total * 0.75 + window.innerHeight * 0.35), 0, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      frame.style.setProperty('--g', eased.toFixed(3));
     };
 
     var prime = function () {
@@ -139,7 +130,7 @@
     });
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) prime(); }, { rootMargin: '900px 0px' }).observe(slurp);
+      new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) prime(); }, { rootMargin: '900px 0px' }).observe(media);
       new IntersectionObserver(function (es) {
         var e = es[es.length - 1]; // newest entry
         if (e.isIntersecting && e.intersectionRatio > 0.3) {
@@ -147,10 +138,9 @@
         } else if (!video.paused) {
           video.pause();
         }
-      }, { threshold: [0, 0.3, 0.6] }).observe(frame);
+      }, { threshold: [0, 0.3, 0.6] }).observe(media);
     }
     setBtn('paused');
-    grow();
   }
 
   /* ---------- Scroll loop (one rAF for everything) ---------- */
@@ -162,7 +152,6 @@
       ticking = false;
       placeDock();
       if (parade) parade();
-      if (grow) grow();
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
