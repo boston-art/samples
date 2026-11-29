@@ -83,11 +83,12 @@
     reduce.addEventListener && reduce.addEventListener('change', function () { measure(); parade(); });
   }
 
-  /* ---------- Noodle video: plays once when it's on screen ---------- */
+  /* ---------- Noodle video: repeats while it's on screen ---------- */
   var media = $('.finder-media');
   if (media) {
     var video = $('video', media), btn = $('.media-btn', media);
     var btnText = btn && $('.vh', btn);
+    var still = $('.video-fade', media); // holds the last frame while the video starts over
     var userPaused = false, primed = false;
 
     var setBtn = function (state) {
@@ -113,8 +114,25 @@
     };
 
     video.addEventListener('play', function () { setBtn('playing'); });
-    video.addEventListener('pause', function () { setBtn('paused'); });
-    video.addEventListener('ended', function () { setBtn('paused'); });
+    // Reaching the end also fires "pause". Ignore that one, so the button doesn't flicker.
+    video.addEventListener('pause', function () { if (!video.ended) setBtn('paused'); });
+
+    // Repeat: keep the last frame on top, start over underneath, then fade the last frame out.
+    video.addEventListener('ended', function () {
+      if (reduce.matches) { setBtn('paused'); return; } // reduced motion: one play per press
+      if (still && still.getContext) {
+        still.width = video.videoWidth;
+        still.height = video.videoHeight;
+        still.getContext('2d').drawImage(video, 0, 0);
+        still.classList.add('show');
+        video.addEventListener('seeked', function () {
+          requestAnimationFrame(function () { requestAnimationFrame(function () { still.classList.remove('show'); }); });
+        }, { once: true });
+      }
+      video.currentTime = 0;
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function () { setBtn('paused'); });
+    });
 
     btn.addEventListener('click', function () {
       prime();
@@ -134,7 +152,7 @@
       new IntersectionObserver(function (es) {
         var e = es[es.length - 1]; // newest entry
         if (e.isIntersecting && e.intersectionRatio > 0.3) {
-          if (!video.ended) tryPlay();
+          if (video.paused && !video.ended) tryPlay();
         } else if (!video.paused) {
           video.pause();
         }
