@@ -11,6 +11,11 @@
 <meta property="og:title" content="Accessibility – Lee's Green Frog">
 <meta property="og:description" content="Our commitment to making the Lee's Green Frog website usable for everyone.">
 <meta property="og:image" content="https://boston-art.github.io/samples/lees-green-frog/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three drawn bowls of ramen beside the words Ramen on Main Street, Sheridan, Oregon">
+<meta property="og:url" content="https://boston-art.github.io/samples/lees-green-frog/accessibility.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/mark-bowl-frog.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -18,13 +23,12 @@
 <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
-<noscript><link rel="stylesheet" href="assets/css/nojs.css"></noscript>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js" defer blocking="render"></script>
 </head>
 <body class="legal-page">
 <a class="skip" href="#main">Skip to main content</a>
 
-<aside class="sample-bar" aria-label="About this sample site">
+<aside class="sample-bar on-dark" aria-label="About this sample site">
   <div class="wrap">
     <p><strong>Free sample site</strong> prepared for Lee's Green Frog by Fall of Shot</p>
     <p>Questions? Call Boston at <a href="tel:+17277093088">727-709-3088</a></p>
@@ -34,10 +38,12 @@
 <header class="site-header">
   <div class="wrap">
     <p class="hdr-info"><strong>Open Tue–Sun from 11 am</strong><a href="tel:+15038439986">(503) 843-9986</a></p>
+    <div class="brand-cell">
     <a class="brand" href="index.html">
       <img src="assets/img/mark-frog-bowl.svg" alt="" width="200" height="176">
       <span class="wm">Lee's Green Frog<small> Ramen Noodle House</small></span>
     </a>
+    </div>
     <nav class="dock" aria-label="Main">
       <a class="dock-home" href="index.html"><img src="assets/img/mark-frog-bowl.svg" alt="" width="200" height="176"><span class="vh">Home</span></a>
       <a class="btn btn-ghost" href="menu.html">Menu</a>
@@ -49,8 +55,8 @@
 <main id="main">
   <section class="legal" aria-labelledby="page-title">
     <div class="wrap prose">
-      <h1 id="page-title">Accessibility</h1>
-      <p class="updated">Last reviewed: November 28, 2026</p>
+      <h1 id="page-title">Accessi&shy;bility</h1>
+      <p class="updated">Last reviewed: November 29, 2026</p>
       <p><strong>Lee's Green Frog &amp; Ramen Noodle House</strong> wants everyone to be able to use our website, including people who use screen readers, keyboard navigation, magnification or other assistive technology.</p>
       <h2>Our standard</h2>
       <p>This website was built to the <strong>Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</strong>. These are the internationally recognized guidelines for making websites accessible.</p>
@@ -70,7 +76,7 @@
       <p>If anything on this site is hard to use, please tell us. We'll help you get the information you need and work to fix the problem.</p>
       <ul>
         <li><strong>Phone:</strong> <a href="tel:+15038439986">(503) 843-9986</a></li>
-        <li><strong>In person:</strong> 119 E Main St, Sheridan, OR 97378</li>
+        <li><strong>In person:</strong> 119 E Main St, Sheridan, OR&nbsp;97378</li>
       </ul>
     </div>
   </section>
@@ -83,7 +89,7 @@
         <img src="assets/img/mark-frog-bowl-night.svg" alt="" width="200" height="176">
         <span class="wm">Lee's Green Frog<small> Ramen Noodle House</small></span>
       </a>
-      <address>119 E Main St, Sheridan, OR 97378<br><a href="tel:+15038439986">(503) 843-9986</a></address>
+      <address>119 E Main St, Sheridan, OR&nbsp;97378<br><a href="tel:+15038439986">(503) 843-9986</a></address>
     </div>
     <nav aria-label="Footer">
       <h2>Explore</h2>
@@ -96,9 +102,9 @@
     </nav>
     <div>
       <h2>Hours</h2>
-      <p>Tuesday–Thursday and Sunday: 11 am – 8 pm<br>Friday–Saturday: 11 am – 9 pm<br>Monday: closed</p>
+      <p>Tuesday–Thursday and Sunday: <span class="nb">11 am – 8 pm</span><br>Friday–Saturday: <span class="nb">11 am – 9 pm</span><br>Monday: closed</p>
     </div>
-    <p class="fine">© 2026 Lee's Green Frog &amp; Ramen Noodle House. Food pictures are drawings, and the noodle video is a mood clip, not our food. <a href="privacy.html">Privacy</a> <a href="accessibility.html" aria-current="page">Accessibility</a></p>
+    <p class="fine">© 2026 Lee's Green Frog &amp; Ramen Noodle House. Food pictures are drawings, and the noodle video is a mood clip, not our food. <span class="fine-links"><a href="privacy.html">Privacy</a> <a href="accessibility.html" aria-current="page">Accessibility</a></span></p>
   </div>
 </footer>
 </body>

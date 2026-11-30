@@ -6,6 +6,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var root = document.documentElement;
+  root.classList.add('js'); // site.css keeps everything still until this runs
 
   /* ---------- Dock: rides with the header, then sticks near the top ---------- */
   var dock = $('.dock'), header = $('.site-header');
@@ -15,6 +16,8 @@
     var top = Math.max(12, r.top + (r.height - dock.offsetHeight) / 2);
     root.style.setProperty('--dock-top', top.toFixed(1) + 'px');
     root.classList.toggle('docked', r.bottom < 0);
+    // Tell the header how much room the buttons need, so the restaurant's name stays clear of them.
+    if (r.bottom >= 0) root.style.setProperty('--dock-w', Math.ceil(dock.offsetWidth) + 'px');
   }
 
   /* ---------- Hero: bowls roll across the lily pad as you scroll ---------- */
@@ -24,7 +27,7 @@
     var stage = $('.stage', hero), pad = $('.pad', hero), ring = $('.ring', hero);
     var bowls = $$('.bowl', hero), label = $('.label', hero);
     var nameEl = label && $('.name', label), metaEl = label && $('.meta', label);
-    var W, H, R, cx, cy, size, step, ringScale = 1, rolling = false, cur = -1, swapTimer;
+    var W, H, R, cx, cy, size, step, ringScale = 1, rolling = false, printing = false, cur = -1, swapTimer;
 
     // Measurements from the bowl drawings, as a share of the rim's width (380 units).
     var FRAME = 464 / 380;                                     // the whole picture
@@ -70,6 +73,13 @@
     // Try the normal or smaller text, and find the biggest bowls that never cover any words.
     var attempt = function (compact, full, smallest, mobile) {
       hero.classList.toggle('is-compact', compact);
+      // Keep the headline below everything in the header.
+      var headEnd = 0;
+      $$('.hdr-info, .brand', header).forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        if (box.height) headEnd = Math.max(headEnd, box.bottom - header.getBoundingClientRect().top);
+      });
+      hero.style.setProperty('--head-end', Math.ceil(headEnd) + 'px');
       // Lift the name enough to be on the first screen, below the sample bar.
       var base = compact ? 24 : mobile ? H * 0.1 : clamp(H * 0.06, 28, 60);
       var bottom = Math.max(base, hero.offsetTop + 14) + 'px';
@@ -106,7 +116,7 @@
       root.classList.remove('static-hero');
       hero.classList.remove('is-compact');
       rolling = false;
-      if (!reduce.matches) {
+      if (!reduce.matches && !printing) {
         W = stage.clientWidth; H = stage.clientHeight;
         var mobile = W < 700, tablet = !mobile && W < 1000;
         R = mobile ? W * 0.95 : Math.min(W * 0.5, H * 1.02);
@@ -178,10 +188,23 @@
       label.classList.toggle('moved', p > 0.02);
     };
 
-    relayout = function () { layout(); parade(); };
+    relayout = function () { placeDock(); layout(); parade(); };
     relayout();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout); // the real fonts change the text's size
     if (reduce.addEventListener) reduce.addEventListener('change', relayout);
+
+    // Print the still bowls, then go back to the same spot on the page.
+    var printY = 0;
+    window.addEventListener('beforeprint', function () {
+      if (!printing) printY = window.scrollY;
+      printing = true;
+      relayout();
+    });
+    window.addEventListener('afterprint', function () {
+      printing = false;
+      relayout();
+      window.scrollTo({ top: printY, behavior: 'instant' });
+    });
   }
 
   /* ---------- Resizing: redo the layout and keep the visitor's place ---------- */
@@ -227,6 +250,17 @@
       if (btnText) btnText.textContent = label;
     };
 
+    // If the browser can't play the video, leave the picture and hide the button. An error on <source> doesn't reach
+    // <video>, so listen to both.
+    var broken = false;
+    var fail = function () {
+      broken = true;
+      btn.style.display = 'none';
+    };
+    video.addEventListener('error', fail);
+    $$('source', video).forEach(function (s) { s.addEventListener('error', fail); });
+    if (video.error || video.networkState === 3) fail(); // 3: nothing here it can play
+
     var prime = function () {
       if (primed) return;
       primed = true;
@@ -236,7 +270,7 @@
     };
 
     var tryPlay = function () {
-      if (userPaused || reduce.matches) return;
+      if (userPaused || broken || reduce.matches) return;
       prime(); // load first: calling load() after play() would cancel playback
       var pr = video.play();
       if (pr && pr.catch) pr.catch(function () { setBtn('paused'); });
@@ -305,6 +339,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   placeDock();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeDock);
 
   /* ---------- Hours: mark today (Sheridan time) ---------- */
   var hours = $('.hours');
@@ -315,7 +350,7 @@
         if (tr.getAttribute('data-days').split(' ').indexOf(today) > -1) {
           tr.classList.add('today');
           var th = $('th', tr);
-          th.insertAdjacentHTML('beforeend', '<span class="vh"> (today)</span>');
+          th.insertAdjacentHTML('beforeend', ' <span class="today-badge">Today</span>');
         }
       });
     } catch (e) { /* hours still show without the highlight */ }
